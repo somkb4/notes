@@ -1,0 +1,5 @@
+cat << 'EOF' > .gitignore
+index.html
+__pycache__/
+.obsidian/workspace*.json
+EOF
