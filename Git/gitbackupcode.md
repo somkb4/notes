@@ -152,3 +152,15 @@ Check backup logs
 ```bash
 journalctl --user -u som-kb-backup.service
 ```
+
+
+Test if SSH key is working
+### 9. Test SSH URL
+```bash
+ssh -T git@github.com
+```
+
+### 10. Generate and add SSH key ( only if above failed )
+ssh-keygen -t ed25519 -C "your-email@example.com"
+cat ~/.ssh/id_ed25519.pub
+
