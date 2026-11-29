@@ -174,6 +174,13 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       --border: #e4e2dc;
       --accent: #4f5d75;
       --accent-soft: #e8ecf2;
+      --syn-kw: #6b4c9a;       /* muted purple - keywords */
+      --syn-cmd: #2b6cb0;      /* calm steel blue - commands/functions */
+      --syn-str: #2f7d4c;      /* soft forest green - strings */
+      --syn-num: #b45309;      /* warm amber - numbers/flags */
+      --syn-var: #9b3d54;      /* muted rose - variables */
+      --syn-cmt: #7a828e;      /* soft gray - comments */
+      --syn-op: #5c626d;       /* operators */
       --sidebar-w: 265px;
       --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -182,6 +189,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
     [data-theme="dark"] {
       --bg-canvas: #24282e;
+      # --bg-canvas: #262626;
       --bg-surface: #2b3038;
       --bg-hover: #343a44;
       --bg-code: #1f2329;
@@ -190,6 +198,13 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       --border: #3a404b;
       --accent: #8fa3bf;
       --accent-soft: #313946;
+      --syn-kw: #b48ead;       /* Nord soft purple - keywords */
+      --syn-cmd: #88c0d0;      /* Nord frost blue - commands/functions */
+      --syn-str: #a3be8c;      /* Nord sage green - strings */
+      --syn-num: #d08770;      /* Nord warm peach - numbers/flags */
+      --syn-var: #ebcb8b;      /* Nord soft sand - variables */
+      --syn-cmt: #7b8494;      /* muted slate - comments */
+      --syn-op: #81a1c1;       /* soft steel - operators */
       --tracking: 0.012em;
     }
 
@@ -611,6 +626,10 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       line-height: 1.25;
     }
 
+    .markdown h2, .markdown h3, .markdown h4 {
+      scroll-margin-top: 72px;
+    }
+
     .markdown h2 {
       font-size: 1.3rem;
       font-weight: 600;
@@ -683,6 +702,15 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       line-height: 1.55;
     }
     .code-wrap pre code { background: none; padding: 0; font-size: inherit; }
+    .code-bar span { color: var(--syn-cmd); font-weight: 600; }
+    .markdown :not(pre) > code { color: var(--syn-var); }
+    .tok-kw { color: var(--syn-kw); font-weight: 500; }
+    .tok-cmd { color: var(--syn-cmd); }
+    .tok-str { color: var(--syn-str); }
+    .tok-num { color: var(--syn-num); }
+    .tok-var { color: var(--syn-var); }
+    .tok-cmt { color: var(--syn-cmt); font-style: italic; }
+    .tok-op { color: var(--syn-op); }
 
     .markdown table {
       width: 100%;
@@ -720,7 +748,72 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     .pager-btn:hover { border-color: var(--accent); background: var(--bg-hover); }
     .pager-label { display: block; font-size: 0.72rem; color: var(--text-secondary); }
 
+    /* =========================================
+       RIGHT-HAND TABLE OF CONTENTS
+       ========================================= */
+    .toc-sidebar {
+      width: 230px;
+      min-width: 230px;
+      padding: 2rem 1.25rem 2rem 0.5rem;
+      height: calc(100vh - 52px);
+      position: sticky;
+      top: 52px;
+      overflow-y: auto;
+      flex-shrink: 0;
+    }
+
+    .toc-title {
+      font-size: 0.74rem;
+      font-weight: 650;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+      margin: 0 0 0.65rem 0.65rem;
+    }
+
+    .toc-list {
+      display: flex;
+      flex-direction: column;
+      border-left: 1px solid var(--border);
+    }
+
+    .toc-item {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      border-left: 2px solid transparent;
+      margin-left: -1px;
+      padding: 0.28rem 0.4rem 0.28rem 0.7rem;
+      font-size: 0.8rem;
+      line-height: 1.4;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: color 0.12s ease, border-color 0.12s ease;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .toc-item:hover {
+      color: var(--text-primary);
+    }
+
+    .toc-item.active {
+      color: var(--accent);
+      border-left-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .toc-item.toc-h3 { padding-left: 1.25rem; font-size: 0.78rem; }
+    .toc-item.toc-h4 { padding-left: 1.8rem; font-size: 0.76rem; }
+
     .hidden { display: none !important; }
+
+    @media (max-width: 1120px) {
+      .toc-sidebar { display: none !important; }
+    }
 
     @media (max-width: 780px) {
       .global-search { width: 140px; }
@@ -794,7 +887,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
             <span id="editorStatus" class="editor-status">Saves directly to your local .md file</span>
             <div style="display:flex; gap:0.5rem;">
               <button id="cancelEditBtn" class="icon-btn" type="button">Cancel</button>
-              <button id="saveEditBtn" class="icon-btn primary" type="button">Save</button>
+              <button id="saveEditBtn" class="icon-btn primary" type="button">Save to Disk</button>
             </div>
           </div>
         </div>
@@ -802,6 +895,11 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         <div id="pager" class="pager"></div>
       </article>
     </main>
+
+    <aside id="tocSidebar" class="toc-sidebar hidden" aria-label="Table of contents">
+      <div class="toc-title">On this page</div>
+      <nav id="tocList" class="toc-list"></nav>
+    </aside>
   </div>
 
   <script>
@@ -830,6 +928,80 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
 
+    function highlightCode(raw, lang) {
+      const l = (lang || '').toLowerCase();
+      const isShell = ['sh', 'bash', 'shell', 'zsh', 'fish', 'console'].includes(l);
+      const isPy = ['py', 'python'].includes(l);
+      const isYaml = ['yml', 'yaml'].includes(l);
+      const isJson = ['json'].includes(l);
+
+      const shellKeywords = new Set(['if', 'then', 'else', 'elif', 'fi', 'for', 'in', 'do', 'done', 'while', 'case', 'esac', 'function', 'return', 'exit', 'export', 'local', 'set', 'unset', 'true', 'false']);
+      const shellCmds = new Set(['git', 'cd', 'ls', 'chmod', 'chown', 'cat', 'echo', 'printf', 'mkdir', 'rm', 'cp', 'mv', 'grep', 'sed', 'awk', 'find', 'sudo', 'apt', 'pacman', 'systemctl', 'journalctl', 'docker', 'kubectl', 'ssh', 'ssh-keygen', 'ssh-add', 'curl', 'wget', 'tar', 'python3', 'python', 'npm', 'npx', 'pip', 'eval', 'env', 'head', 'tail', 'du', 'df', 'ps', 'kill', 'fuser', 'ufw', 'iptables', 'ip', 'ss', 'netstat', 'ping', 'dig', 'nslookup', 'nmap']);
+      const pyKeywords = new Set(['def', 'class', 'import', 'from', 'as', 'if', 'elif', 'else', 'for', 'while', 'in', 'return', 'try', 'except', 'finally', 'with', 'pass', 'break', 'continue', 'True', 'False', 'None', 'and', 'or', 'not', 'is', 'lambda', 'yield', 'async', 'await']);
+
+      return raw.split('\n').map(line => {
+        // Full-line comments
+        if ((isShell || isPy || isYaml) && /^\s*#/.test(line)) {
+          return `<span class="tok-cmt">${escapeHtml(line)}</span>`;
+        }
+        // Prompt lines like "❯ ls -la" or "$ echo $SHELL"
+        let prefix = '';
+        let rest = line;
+        if (isShell) {
+          const pm = line.match(/^(\s*(?:[❯$#]|~\/[^\s]*)\s+)(.*)$/);
+          if (pm) {
+            prefix = `<span class="tok-cmt">${escapeHtml(pm[1])}</span>`;
+            rest = pm[2];
+          }
+        }
+
+        // Tokenize strings, comments, variables, flags, words, operators
+        const tokenRe = /("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|#.*$|\$\{?[A-Za-z0-9_@?*#]+\}?|\$\([^)]*\)|--?[A-Za-z0-9_-]+|\b\d+(?:\.\d+)?\b|\b[A-Za-z_][A-Za-z0-9_.-]*\b|\|\||&&|>>|<<|[|><=])/g;
+        let out = '';
+        let last = 0;
+        let m;
+        let firstWordSeen = false;
+
+        while ((m = tokenRe.exec(rest)) !== null) {
+          if (m.index > last) out += escapeHtml(rest.slice(last, m.index));
+          const tok = m[0];
+          const esc = escapeHtml(tok);
+
+          if (tok.startsWith('#') && (isShell || isPy || isYaml)) {
+            out += `<span class="tok-cmt">${esc}</span>`;
+          } else if (tok.startsWith('"') || tok.startsWith("'")) {
+            out += `<span class="tok-str">${esc}</span>`;
+          } else if (tok.startsWith('$')) {
+            out += `<span class="tok-var">${esc}</span>`;
+          } else if (isShell && /^--?[A-Za-z0-9_-]+$/.test(tok)) {
+            out += `<span class="tok-num">${esc}</span>`;
+          } else if (/^\d/.test(tok)) {
+            out += `<span class="tok-num">${esc}</span>`;
+          } else if (/^(\|\||&&|>>|<<|[|><=])$/.test(tok)) {
+            out += `<span class="tok-op">${esc}</span>`;
+            if (tok === '|' || tok === '&&' || tok === '||') firstWordSeen = false;
+          } else if (isYaml && rest.slice(m.index + tok.length).startsWith(':')) {
+            out += `<span class="tok-cmd">${esc}</span>`;
+          } else if (isJson && rest.slice(m.index + tok.length).trim().startsWith(':')) {
+            out += `<span class="tok-cmd">${esc}</span>`;
+          } else if (isShell && shellKeywords.has(tok)) {
+            out += `<span class="tok-kw">${esc}</span>`;
+          } else if (isPy && pyKeywords.has(tok)) {
+            out += `<span class="tok-kw">${esc}</span>`;
+          } else if (isShell && (!firstWordSeen || shellCmds.has(tok))) {
+            out += `<span class="tok-cmd">${esc}</span>`;
+            firstWordSeen = true;
+          } else {
+            out += esc;
+            firstWordSeen = true;
+          }
+          last = tokenRe.lastIndex;
+        }
+        if (last < rest.length) out += escapeHtml(rest.slice(last));
+        return prefix + out;
+      }).join('\n');
+    }
+
     function inlineFormat(text) {
       let s = escapeHtml(text);
       s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
@@ -844,6 +1016,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       const lines = md.replace(/\r\n/g, '\n').split('\n');
       let html = '';
       let i = 0;
+      const headingCounts = {};
       const hasH1 = /^#\s+/.test(md.trim());
       if (!hasH1 && fallbackTitle) {
         html += `<h1>${escapeHtml(fallbackTitle)}</h1>`;
@@ -862,7 +1035,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           }
           i++;
           const rawCode = codeLines.join('\n');
-          html += `<div class="code-wrap"><div class="code-bar"><span>${escapeHtml(lang)}</span><button class="copy-btn" type="button" onclick="copyCode(this)">Copy</button></div><pre><code>${escapeHtml(rawCode)}</code></pre></div>`;
+          html += `<div class="code-wrap"><div class="code-bar"><span>${escapeHtml(lang)}</span><button class="copy-btn" type="button" onclick="copyCode(this)">Copy</button></div><pre><code>${highlightCode(rawCode, lang)}</code></pre></div>`;
           continue;
         }
 
@@ -877,7 +1050,14 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         const hMatch = line.match(/^(#{1,4})\s+(.+)$/);
         if (hMatch) {
           const level = hMatch[1].length;
-          html += `<h${level}>${inlineFormat(hMatch[2].trim())}</h${level}>`;
+          const rawHeading = hMatch[2].trim();
+          const plainHeading = rawHeading.replace(/[`*_~\[\]]/g, '');
+          let baseId = 'sec-' + plainHeading.toLowerCase().replace(/[^\w\s-]/g, '').trim().replace(/[\s_-]+/g, '-');
+          if (!baseId || baseId === 'sec-') baseId = 'sec-heading';
+          const count = (headingCounts[baseId] || 0) + 1;
+          headingCounts[baseId] = count;
+          const id = count > 1 ? `${baseId}-${count}` : baseId;
+          html += `<h${level} id="${id}">${inlineFormat(rawHeading)}</h${level}>`;
           i++;
           continue;
         }
@@ -970,6 +1150,9 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     const articleMeta = document.getElementById('articleMeta');
     const articleBody = document.getElementById('articleBody');
     const pager = document.getElementById('pager');
+    const tocSidebar = document.getElementById('tocSidebar');
+    const tocList = document.getElementById('tocList');
+    let tocHeadings = [];
     const globalSearch = document.getElementById('globalSearch');
 
     const editBtn = document.getElementById('editBtn');
@@ -1000,6 +1183,9 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       editorFilename.classList.add('hidden');
       articleBody.classList.remove('hidden');
       pager.classList.remove('hidden');
+      if (tocHeadings.length > 0 && !readerView.classList.contains('hidden')) {
+        tocSidebar.classList.remove('hidden');
+      }
       if (IS_LOCAL) editBtn.classList.remove('hidden');
     }
 
@@ -1008,6 +1194,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       isNewNoteMode = isNew;
       articleBody.classList.add('hidden');
       pager.classList.add('hidden');
+      tocSidebar.classList.add('hidden');
       editBtn.classList.add('hidden');
       editorPane.classList.remove('hidden');
       editorStatus.textContent = 'Saves directly to your local .md file';
@@ -1135,6 +1322,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         <span>File: <code>${escapeHtml(currentNote.fileName)}</code></span>
       `;
       articleBody.innerHTML = renderMarkdown(currentNote.content, currentNote.title);
+      buildTOC();
 
       const idx = currentTopic.notes.findIndex(n => n.id === currentNote.id);
       const prev = idx > 0 ? currentTopic.notes[idx - 1] : null;
@@ -1202,6 +1390,62 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         else globalSearch.focus();
       }
     });
+
+    function buildTOC() {
+      tocHeadings = Array.from(articleBody.querySelectorAll('h2, h3, h4'));
+      if (!tocHeadings.length) {
+        tocSidebar.classList.add('hidden');
+        tocList.innerHTML = '';
+        return;
+      }
+
+      // Normalize indentation based on the highest heading level present in this note
+      const minLevel = Math.min(...tocHeadings.map(h => parseInt(h.tagName.slice(1), 10)));
+
+      tocList.innerHTML = tocHeadings.map((h, idx) => {
+        const level = parseInt(h.tagName.slice(1), 10);
+        const depth = Math.min(level - minLevel, 2);
+        const cls = depth === 1 ? 'toc-h3' : depth === 2 ? 'toc-h4' : '';
+        const text = h.textContent.trim();
+        return `<button class="toc-item ${cls} ${idx === 0 ? 'active' : ''}" type="button" data-target="${h.id}" title="${escapeHtml(text)}">${escapeHtml(text)}</button>`;
+      }).join('');
+
+      tocList.querySelectorAll('.toc-item').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = document.getElementById(btn.dataset.target);
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            setActiveTOC(btn.dataset.target);
+          }
+        });
+      });
+
+      tocSidebar.classList.remove('hidden');
+    }
+
+    function setActiveTOC(id) {
+      tocList.querySelectorAll('.toc-item').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.target === id);
+      });
+    }
+
+    let scrollTicking = false;
+    window.addEventListener('scroll', () => {
+      if (scrollTicking || !tocHeadings.length || tocSidebar.classList.contains('hidden')) return;
+      scrollTicking = true;
+      window.requestAnimationFrame(() => {
+        let activeId = tocHeadings[0].id;
+        for (const h of tocHeadings) {
+          if (h.getBoundingClientRect().top <= 110) {
+            activeId = h.id;
+          } else {
+            break;
+          }
+        }
+        setActiveTOC(activeId);
+        scrollTicking = false;
+      });
+    }, { passive: true });
 
     window.addEventListener('hashchange', routeFromHash);
     routeFromHash();

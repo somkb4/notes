@@ -1,3 +1,9 @@
 {
-  "showRibbon": false
+  "showRibbon": false,
+  "cssTheme": "AnuPpuccin",
+  "nativeMenus": false,
+  "baseFontSizeAction": true,
+  "enabledCssSnippets": [
+    "style"
+  ]
 }
