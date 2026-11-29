@@ -45,4 +45,8 @@ ls -la sync.sh
 Expected output:
 -rwxr-xr-x
 
-dflflfl
+### Test the script manualy
+In the project folder:
+```
+./sync.sh
+```
