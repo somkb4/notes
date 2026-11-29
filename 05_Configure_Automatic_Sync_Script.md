@@ -45,3 +45,4 @@ ls -la sync.sh
 Expected output:
 -rwxr-xr-x
 
+dflflfl
