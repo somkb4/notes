@@ -36,7 +36,7 @@ example:
 ```shell
 ~/Documents/NOTES/cloudsec-notes main*  
 ❯ ls -la sync.sh  
-.rwxr-xr-x 242 so 29 Nov 16:24  sync.sh  
+.rwxr-xr-x 242 usr 29 Nov 16:24  sync.sh  
   
 ~/Documents/NOTES/cloudsec-notes main*  
 ❯
@@ -72,7 +72,7 @@ After=network-online.target
   
 [Service]  
 Type=oneshot  
-ExecStart=/usr/bin/bash /home/so/Documents/NOTES/cloudsec-notes/sync.sh
+ExecStart=/usr/bin/bash /home/usr/Documents/NOTES/cloudsec-notes/sync.sh
 ```
 ### 4. Test the service
 
@@ -81,7 +81,6 @@ systemctl --user start cloudsec-sync.service
 systemctl --user status cloudsec-sync.service --no-pager
 ```
 
-Example:
-```shell
 
-```
+**Output should have:**
+status=0/SUCCESS
