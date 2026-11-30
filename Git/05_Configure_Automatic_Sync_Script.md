@@ -174,3 +174,7 @@ rm test-sync.txt
 
 The next timer execution should commit and push the deletion.
 
+### Restore Backup on a New Machine
+```shell
+git clone git@github.com:YOUR_GITHUB_USERNAME/cloudsec-notes.git ~/Documents/Notes/cloudsec-notes
+```

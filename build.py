@@ -189,7 +189,6 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
     [data-theme="dark"] {
       --bg-canvas: #24282e;
-      # --bg-canvas: #262626;
       --bg-surface: #2b3038;
       --bg-hover: #343a44;
       --bg-code: #1f2329;
@@ -963,6 +962,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         let firstWordSeen = false;
 
         while ((m = tokenRe.exec(rest)) !== null) {
+          if (!m[0].length) { tokenRe.lastIndex++; continue; }
           if (m.index > last) out += escapeHtml(rest.slice(last, m.index));
           const tok = m[0];
           const esc = escapeHtml(tok);
@@ -1023,6 +1023,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       }
 
       while (i < lines.length) {
+        const prevI = i;
         const line = lines[i];
 
         if (line.trim().startsWith('```')) {
@@ -1047,10 +1048,11 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           continue;
         }
 
-        const hMatch = line.match(/^(#{1,4})\s+(.+)$/);
+        const hMatch = line.match(/^(#{1,6})\s+(.*)$/);
         if (hMatch) {
-          const level = hMatch[1].length;
+          const level = Math.min(hMatch[1].length, 4);
           const rawHeading = hMatch[2].trim();
+          if (!rawHeading) { i++; continue; }
           const plainHeading = rawHeading.replace(/[`*_~\[\]]/g, '');
           let baseId = 'sec-' + plainHeading.toLowerCase().replace(/[^\w\s-]/g, '').trim().replace(/[\s_-]+/g, '-');
           if (!baseId || baseId === 'sec-') baseId = 'sec-heading';
@@ -1111,7 +1113,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           i < lines.length &&
           lines[i].trim() &&
           !lines[i].trim().startsWith('```') &&
-          !/^(#{1,4})\s+/.test(lines[i]) &&
+          !/^(#{1,6})\s+/.test(lines[i]) &&
           !/^\s*[-*+]\s+/.test(lines[i]) &&
           !/^\s*\d+\.\s+/.test(lines[i]) &&
           !lines[i].trim().startsWith('>')
@@ -1119,7 +1121,14 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           pLines.push(lines[i]);
           i++;
         }
-        html += `<p>${inlineFormat(pLines.join(' '))}</p>`;
+        if (pLines.length) {
+          html += `<p>${inlineFormat(pLines.join(' '))}</p>`;
+        }
+        // Safety guard: guarantee the parser always advances and can never freeze the browser
+        if (i === prevI) {
+          html += `<p>${inlineFormat(line)}</p>`;
+          i++;
+        }
       }
       return html;
     }

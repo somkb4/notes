@@ -1,7 +1,8 @@
-``
-
-### Introduction to linux
-
+---
+title: Introduction
+---
+### Origin of Linux
+- In 1991 Linus Torvalds, begins working on his own Operating System kernel later named as Linux
 - An OS is a collection of: kernel, tools, files, programs
 - Linus Torvals created Linux kernel in 1991
 - Linux is an open source OS. Open source means anyone can access the source code, modify it, customize it and distribute it to public
@@ -10,13 +11,13 @@
 
 #### Linux:
 
-- Linux is an open souce kernel
+- Linux is an open source kernel
+- Anyone can inspect, modify and redistribute the Linux kernel's
 - Linux GUI is more customizable through Desktop Environment (KDE, GNOME)
 - Linux uses package managers to handle installation, remove and update packages
-  - DPKG --> Debian package management system
-  - RPM --> Red hat package manager
-  - Pacman --> Arch, Cachyos
-  - Zypper --> OpenSUSE
+- Most of applications that run on Linux are also open source
+	- Apps like Firefox, LibreOffice, Docker, Git are open source
+	- Some proprietary apps like Google Chrome, Spotify, Steam, Discord are not open source
 
 #### Windows:
 
@@ -27,26 +28,42 @@
 ### Distributions
 
 - Popular distros based on Linux: Debian, Arch, RedHat, OpenSUSE, Slackware, Ubuntu
+- These popular distros further have child OS
+	- Debian : Ubuntu, Linux mint, Kali, ParrotOs, PopOs, Elementary OS
+	- Arch Linux: Arch, EndevourOS, Garuda, CachyOs, Manjaro
+	- Red Hat Fedora:
+		- Red Hat
+		- Fedora
+		- Asahi
+	  - Slackware:
+		  - Slackware
+		  - Slax
+	- SUSE
+		- SUSE Linux Enterprise
+		- OpenSUSE
 - Linux uses package managers to handle installation, remove and update packages
   - DPKG --> Debian package management system
   - RPM --> Red hat package manager
   - Pacman --> Arch, Cachyos
   - Zypper --> OpenSUSE
 
+### Real-World Applications of Linux
+**Enterprise Servers:** 
+- Most of the enterprise servers are hosted on Linux based distributions
+- Organizations use Linux for its security, performance and lower cost of ownership
+**Super Computers:
+- Linux OS is used in super computers
+**Cloud Computing:
+- AWS, Microsoft Azure and Google Cloud Platform use Linux for data centers
+
 ### Architecture and Kernel
 
 - Kernel is a core part of any computer or device
-- Hardware and software communicate through kernel
+- Kernel manages the system's resources and communicates with Hardware 
 - When a device is turned on, kernel is loaded into the memory first
-- Every OS distributor has it's own kernel, windows, linux and android.
-  - Windows uses the Windows NT kernel; Linux distributions share the Linux kernel; Android also uses the Linux kernel.
+- Every OS distributor has it's own kernel, windows, Linux and android.
+- Windows uses the Windows NT kernel; Linux distributions share the Linux kernel; Android also uses the Linux kernel.
 - Kernel is responsible for memory management, disk management and task management
-
-<img
-src={require('@site/static/img/kernel.png').default}
-alt="Bootloader diagram"
-width="600"
-/>
 
 ### Boot Process
 
@@ -68,15 +85,10 @@ UEFI (Unified Extensible Firmware Interface) - modern systems
 - GRUB is responsible for loading Linux kernel into memory
 - If multipe OS are installed, the bootloader shows a selection menu
 
-<img
-src={require('@site/static/img/grub.png').default}
-alt="GRUB diagram"
-width="600" height="340"
-/>
 
 **3. Linux kernel**
 
-- Initializes harware via drivers
+- Initializes hardware via drivers
 - Starts the first process: init or systemd
 
 **4. Init / Systemd**
