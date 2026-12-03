@@ -1,7 +1,6 @@
 ---
-title: Command line
+title: Basic Commands
 ---
-
 ### To find which shell we are using type
 
 ```bash
@@ -13,7 +12,7 @@ echo $SHELL
 - User → normal account (limited permissions) --> $
 - Root → admin (full control over system) --> #
 
-When we install ubuntu, we can create a user like on top of root.
+When we install ubuntu, we can create a user  on top of root.
 
 - User only has permissions to
   - Run programs
