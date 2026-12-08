@@ -1161,7 +1161,7 @@ vim -c "set number"
 
 ### echo - Display text
 
-````bash
+```bash
 # display text
 echo "Hello Text"
 
@@ -1169,12 +1169,11 @@ echo "Hello Text"
 echo $PATH
 
 # interpret escape sequences
-echo -e "Line`\Line2"
+echo -e "Line1\nLine2"
 
 # suppress newline
-```bash
 echo -n "No newline"
-````
+```
 
 ### printenv - print environment variables
 
@@ -1270,18 +1269,16 @@ clear
 
 ### curl - transfer data
 
-````bash
+```bash
 # download webpage
 curl http://example.com
 
 # download file
-```bash
 curl -O http://example.com/file.txt
 
 # POST data
-```bash
 curl -X POST -d "data" http://example.com
-````
+```
 
 ### wget - retrive files
 

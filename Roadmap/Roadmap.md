@@ -5,6 +5,7 @@ note: Roadmap
 # AppSec + DevSecOps Roadmap (Trackable)
 
 From QA Lead (automation) to Application Security / DevSecOps Engineer.
+
 About 14 months at 5 to 7 hours per week.
 
 **How to track:** change `- [ ]` to `- [x]` when done. Most editors (VS Code, Obsidian, GitHub, Typora) render these as clickable checkboxes. Fill in the dates and notes as you go.
@@ -30,6 +31,7 @@ Update this table at the end of every month.
 | 4. Advanced and job | Oct 2027 to Jan 2028 |         |          |        |       |
 
 **Streak tracker:** current streak: ___ days | longest streak: ___ days
+
 **Labs completed:** ___ / 100 | **Projects completed:** ___ / 7 | **Certs passed:** ___ / 3
 
 ---
@@ -130,6 +132,7 @@ Target dates: start ______ finish ______
 - [ ] Notes for each module (one page per module) committed to repo
 
 **Month 1 review:** hours spent ___ | labs ___ | blockers ______
+
 **Month 2 review:** hours spent ___ | labs ___ | blockers ______
 
 ---

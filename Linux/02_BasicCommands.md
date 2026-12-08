@@ -12,7 +12,7 @@ echo $SHELL
 - User → normal account (limited permissions) --> $
 - Root → admin (full control over system) --> #
 
-When we install ubuntu, we can create a user  on top of root.
+When we install ubuntu, we can create a user on top of root.
 
 - User only has permissions to
   - Run programs
@@ -27,13 +27,13 @@ When we install ubuntu, we can create a user  on top of root.
 
 Prompt for normal user is
 
-```bash
+```text
 johndoe@ubuntu:~$
 ```
 
 Root user prompt is
 
-```
+```text
 root@ubuntu:~#
 ```
 
@@ -41,26 +41,26 @@ root@ubuntu:~#
 
 Normal user
 
-```
+```text
 johndoe@cachyos ~>
 ```
 
 Root user
 
-```
+```text
 root@cachyos ~#
 ```
 
-<b> Root has # and user has $</b>
+**Root has `#` and user has `$`**
 
 ### To enter root mode
 
-```
+```bash
 sudo -i
 ```
 
 ### Exit root
 
-```
+```bash
 exit
 ```

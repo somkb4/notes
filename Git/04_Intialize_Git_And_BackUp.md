@@ -7,13 +7,13 @@ git init
 ```
 
 ### Create .gitignore
-Create `.gitignore` **before** staging files so secrets and build artifacts are never tracked:
+Create `.gitignore` **before** staging files so secrets and build artifacts are never tracked:
 ```shell
 nano .gitignore
 ```
 
 Add below in git ignore
-```shell
+```text
 # Environment files and secrets
 .env
 .env.*
@@ -40,7 +40,6 @@ node_modules/
 .vscode/
 .DS_Store
 Thumbs.db
-
 ```
 
 ### Stage and Commit
@@ -53,15 +52,14 @@ git commit -m "Initial commit"
 ### Create Private GitHub Repo and Push
 ```shell
 gh repo create cloudsec-notes --private --source=. --remote=origin
-
 ```
 
 #### Verify if remote uses SSH
 ```shell
-git remove -v
+git remote -v
 ```
-If it shows an `https://` URL, switch it to SSH:
-#### 
+If it shows an `https://` URL, switch it to SSH:
+
 ```shell
 git remote set-url origin git@github.com:YOUR_GITHUB_USERNAME/cloudsec-notes.git
 ```

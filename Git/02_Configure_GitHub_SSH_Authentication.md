@@ -1,22 +1,23 @@
 ---
 title: Configure GitHub SSH Authentication
 ---
-###  Check for existing SSH Authentication
+### Check for existing SSH Authentication
 
 SSH allows Git to communicate with GitHub without entering credentials on every push
 
 ```shell
 ls -la ~/.ssh
 ```
+
 Output should have:
-- id_ed255519  - This is SSH private key (never share or upload)
-- id_ed25519.pub - Public SSH Key (safe to upload to GitHub)
+- `id_ed25519` - This is SSH private key (never share or upload)
+- `id_ed25519.pub` - Public SSH Key (safe to upload to GitHub)
 
 ### Generate an Ed25519 SSH key
-If SSH key is not exists, create it using below
+If the SSH key does not exist, create it using below
 
 ```shell
-ssh-keygen =t ed25519 -C "youremail@ts.com"
+ssh-keygen -t ed25519 -C "youremail@ts.com"
 ```
 
 ### Set permissions to SSH
@@ -34,16 +35,15 @@ nano ~/.ssh/config
 ```
 
 - Add below code in ssh config file:
-```shell
+```text
 Host github.com
     HostName github.com
     User git
     IdentityFile ~/.ssh/id_ed25519
     IdentitiesOnly yes
     AddKeysToAgent yes
-
 ```
--  Set permissions:
+- Set permissions:
 ```bash
 chmod 600 ~/.ssh/config
 ```
@@ -64,15 +64,15 @@ cat ~/.ssh/id_ed25519.pub
 1. Open GitHub Settings
 2. Click New SSH Key
 3. Add title
-4. Set key  type to Authentication Key
-5. Paste  .pub key and click on Add
+4. Set key type to Authentication Key
+5. Paste the `.pub` key and click on Add
 
 ### Verify SSH Authentication
 ```shell
 ssh -T git@github.com
 ```
+
 Output:
-```
+```text
 Hi YOUR_GITHUB_USERNAME! You've successfully authenticated, but GitHub does not provide shell access.
 ```
-

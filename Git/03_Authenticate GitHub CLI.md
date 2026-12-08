@@ -1,7 +1,6 @@
 ---
 title: Authenticate GitHub CLI
 ---
-
 ## Authenticate with GitHub
 ### Login to GitHub using CLI
 ```shell
@@ -14,6 +13,7 @@ Choose the following options:
 - Login with a web browser
 - Copy the authentication code
 - Complete authentication in browser
+
 ### Verify GitHub authentication
 ```shell
 gh auth status

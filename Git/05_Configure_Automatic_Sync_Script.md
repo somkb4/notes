@@ -1,8 +1,7 @@
 ---
 title: Configure Automatic Sync Script
 ---
-- Automate sync with systemd
-
+Automate sync with systemd.
 
 ### Create sync.sh
 
@@ -13,14 +12,14 @@ nano sync.sh
 
 Add below code in sync.sh file
 ```shell
-#!/usr/bin/env bash  
-set -e  
-cd "$(dirname "$0")"  
-git pull --rebase --autostash origin main || true  
-if [[ -n "$(git status --porcelain)" ]]; then  
- git add -A  
- git commit -m "Auto-sync notes: $(date +%Y-%m-%d>  
- git push origin main  
+#!/usr/bin/env bash
+set -e
+cd "$(dirname "$0")"
+git pull --rebase --autostash origin main || true
+if [[ -n "$(git status --porcelain)" ]]; then
+  git add -A
+  git commit -m "Auto-sync notes: $(date +%Y-%m-%d_%H:%M)"
+  git push origin main
 fi
 ```
 
@@ -45,28 +44,33 @@ chmod +x sync.sh
 ```shell
 ls -la sync.sh
 ```
+
 Expected output:
+```text
 -rwxr-xr-x
+```
 
 ### Test the script manually
 In the project folder:
-```
+```bash
 ./sync.sh
 ```
 
 ### Create systemd service and schedule automatic sync
 A systemd service defines what should execute. A systemd timer determines when it should execute.
-1. Create systemd user directory
-   ```shell
-   mkdir -p ~/.config/systemd/user
-   ```
-   2. Create the systemd service
+
+#### 1. Create systemd user directory
+```shell
+mkdir -p ~/.config/systemd/user
+```
+
+#### 2. Create the systemd service
 ```shell
 nano ~/.config/systemd/user/cloudsec-sync.service
 ```
 
 Add:
-```shell
+```ini
 [Unit]
 Description=Auto-sync CloudSec Notes to GitHub
 Wants=network-online.target
@@ -85,7 +89,7 @@ cat ~/.config/systemd/user/cloudsec-sync.service
 Check that `ExecStart` points to the correct `sync.sh` location.
 
 ### Reload systemd
-```
+```bash
 systemctl --user daemon-reload
 ```
 
@@ -96,11 +100,13 @@ systemctl --user start cloudsec-sync.service
 
 # Check status
 systemctl --user status cloudsec-sync.service --no-pager
-
 ```
-Expected successfull result
+
+Expected successful result:
+```text
 Active: inactive (dead)
 Process: ... ExecStart=... (code=exited, status=0/SUCCESS)
+```
 
 ### Check systemd logs:
 ```shell
@@ -113,7 +119,7 @@ nano ~/.config/systemd/user/cloudsec-sync.timer
 ```
 
 Add:
-```shell
+```ini
 [Unit]
 Description=Run CloudSec Notes GitHub Sync Periodically
 
@@ -127,7 +133,7 @@ WantedBy=timers.target
 ```
 
 ### Reload systemd
-```
+```bash
 systemctl --user daemon-reload
 ```
 
@@ -136,16 +142,19 @@ Last active timers:
 ```shell
 systemctl --user list-timers
 ```
-Check timer status
+
+Check timer status:
 ```shell
 systemctl --user status cloudsec-sync.timer --no-pager
 ```
+
 Expected output:
+```text
 Active: active (waiting)
+```
 
 ### Test automatic synchronization
-Make a change inside the project directory.
-For example:
+Make a change inside the project directory, for example:
 ```bash
 echo "Testing automatic GitHub sync" >> test-sync.txt
 ```

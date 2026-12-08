@@ -16,8 +16,8 @@ title: Introduction
 - Linux GUI is more customizable through Desktop Environment (KDE, GNOME)
 - Linux uses package managers to handle installation, remove and update packages
 - Most of applications that run on Linux are also open source
-	- Apps like Firefox, LibreOffice, Docker, Git are open source
-	- Some proprietary apps like Google Chrome, Spotify, Steam, Discord are not open source
+  - Apps like Firefox, LibreOffice, Docker, Git are open source
+  - Some proprietary apps like Google Chrome, Spotify, Steam, Discord are not open source
 
 #### Windows:
 
@@ -29,18 +29,18 @@ title: Introduction
 
 - Popular distros based on Linux: Debian, Arch, RedHat, OpenSUSE, Slackware, Ubuntu
 - These popular distros further have child OS
-	- Debian : Ubuntu, Linux mint, Kali, ParrotOs, PopOs, Elementary OS
-	- Arch Linux: Arch, EndevourOS, Garuda, CachyOs, Manjaro
-	- Red Hat Fedora:
-		- Red Hat
-		- Fedora
-		- Asahi
-	  - Slackware:
-		  - Slackware
-		  - Slax
-	- SUSE
-		- SUSE Linux Enterprise
-		- OpenSUSE
+  - Debian: Ubuntu, Linux Mint, Kali, ParrotOS, PopOS, Elementary OS
+  - Arch Linux: Arch, EndeavourOS, Garuda, CachyOS, Manjaro
+  - Red Hat / Fedora:
+    - Red Hat
+    - Fedora
+    - Asahi
+  - Slackware:
+    - Slackware
+    - Slax
+  - SUSE:
+    - SUSE Linux Enterprise
+    - OpenSUSE
 - Linux uses package managers to handle installation, remove and update packages
   - DPKG --> Debian package management system
   - RPM --> Red hat package manager
@@ -48,18 +48,23 @@ title: Introduction
   - Zypper --> OpenSUSE
 
 ### Real-World Applications of Linux
-**Enterprise Servers:** 
+**Enterprise Servers:**
+
 - Most of the enterprise servers are hosted on Linux based distributions
 - Organizations use Linux for its security, performance and lower cost of ownership
-**Super Computers:
+
+**Super Computers:**
+
 - Linux OS is used in super computers
-**Cloud Computing:
+
+**Cloud Computing:**
+
 - AWS, Microsoft Azure and Google Cloud Platform use Linux for data centers
 
 ### Architecture and Kernel
 
 - Kernel is a core part of any computer or device
-- Kernel manages the system's resources and communicates with Hardware 
+- Kernel manages the system's resources and communicates with Hardware
 - When a device is turned on, kernel is loaded into the memory first
 - Every OS distributor has it's own kernel, windows, Linux and android.
 - Windows uses the Windows NT kernel; Linux distributions share the Linux kernel; Android also uses the Linux kernel.
@@ -85,7 +90,6 @@ UEFI (Unified Extensible Firmware Interface) - modern systems
 - GRUB is responsible for loading Linux kernel into memory
 - If multipe OS are installed, the bootloader shows a selection menu
 
-
 **3. Linux kernel**
 
 - Initializes hardware via drivers
@@ -106,13 +110,14 @@ UEFI (Unified Extensible Firmware Interface) - modern systems
 - User logins via terminal or gui
 - Shell or Desktop environment starts
 
-**Full Boot flow summary
-BIOS/UEFI --> Bootloader(GRUB) --> Kernel --> init/systemd --> Services --
+**Full boot flow summary**
+
+BIOS/UEFI --> Bootloader (GRUB) --> Kernel --> init/systemd --> Services --> Login prompt
 
 ### Terminal and Shell
 
-Terminal is a GUI (Graphical User Interface)
-Shell is the command processor
+- Terminal is a GUI (Graphical User Interface)
+- Shell is the command processor
 
 Terminal is used to input commands and display outputs. The shell is responsible for executing those commands.
 
@@ -134,6 +139,5 @@ Linux based os has:
 - System Utilities – Tools used to manage and maintain the system
 - Applications – Browsers, editors, media players, etc.
 - System Services – Background processes that provide services such as networking, logging and scheduling.
-  Note: The shell, utilities and applications run in user space, while the kernel operates in kernel space.
 
-
+> **Note:** The shell, utilities and applications run in user space, while the kernel operates in kernel space.

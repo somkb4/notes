@@ -174,8 +174,3 @@ If you accidentally committed credentials:
 2. Remove sensitive files from the current repository state.
 3. If necessary, clean the Git history.
 4. Review any remote copies or clones that may contain the information.
-    
-
-
-
-
