@@ -7,6 +7,45 @@ title: Basic Commands
 echo $SHELL
 ```
 
+###  Current user
+```shell
+whoami
+```
+
+### Machine name
+```shell
+hostname
+```
+
+### Current kernel version
+```shell
+uname -a
+```
+
+### Distro and version
+```shell
+cat /etc/os-release
+```
+
+### Documentation for any commands
+```shell
+# lists list commands
+man ls
+
+# list cp related commands 
+man cp
+
+```
+
+### Quick help
+```shell
+ls -- help
+```
+
+### History of commands
+```shell
+history
+```
 ### Root vs normal user
 
 - User → normal account (limited permissions) --> $
